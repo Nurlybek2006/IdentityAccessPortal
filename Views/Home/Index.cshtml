@@ -1,0 +1,20 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer L
+@{ ViewData["Title"] = "Identity, organized"; }
+<section class="hero">
+    <div class="hero-copy"><div class="eyebrow"><span class="status-dot"></span> @L["ACCESS MANAGEMENT PLATFORM"]</div>
+        <h1>@L["Every identity."]<br /><span>@L["One clear view."]</span></h1>
+        <p class="lead">@L["A secure home for student accounts and the people who manage them. Sign in, find your place, and get on with the work."]</p>
+        <div class="hero-actions"><a class="button button-primary button-large" asp-controller="Account" asp-action="Register">@L["Get started"] <span aria-hidden="true">-&gt;</span></a><a class="button button-outline button-large" asp-controller="Account" asp-action="Login">@L["Sign in"]</a></div>
+        <div class="trust-line"><span>+</span> @L["Protected by ASP.NET Core Identity"] <i></i> @L["Role based access"]</div>
+    </div>
+    <div class="hero-visual" aria-label="Role based portal access illustration">
+        <div class="visual-glow"></div><div class="dashboard-card role-flow-card">
+            <div class="card-top"><span class="mini-mark">IA</span><span>@L["ONE IDENTITY PLATFORM"]</span><span class="live-pill">@L["SECURE"]</span></div>
+            <div class="preview-greeting">@L["The right access," ] <span>@L["by role"]</span></div><div class="preview-sub">@L["Each account is given the access it needs."]</div>
+            <div class="role-tile"><span class="role-symbol student-symbol">S</span><span><b>@L["Student"]</b><small>@L["Profile and student directory"]</small></span><span class="role-arrow">-&gt;</span></div>
+            <div class="role-tile"><span class="role-symbol admin-symbol">A</span><span><b>@L["Administrator"]</b><small>@L["Student management and audit review"]</small></span><span class="role-arrow">-&gt;</span></div>
+            <div class="access-note"><span class="access-check">+</span><span><b>@L["Protected at every step"]</b><small>@L["Authentication and permissions are checked on the server."]</small></span></div>
+        </div><div class="floating-badge"><span>+</span><div><b>Identity protection active</b><small>Role based authorization</small></div></div>
+    </div>
+</section>
+<section class="feature-strip"><div><span class="feature-icon">ID</span><span><b>@L["One trusted identity"]</b><small>@L["Secure sign in backed by ASP.NET Core Identity."]</small></span></div><div><span class="feature-icon">RB</span><span><b>@L["Access with purpose"]</b><small>@L["Each role sees the tools it needs."]</small></span></div><div><span class="feature-icon">AL</span><span><b>@L["Accountable by design"]</b><small>@L["Important account events are recorded."]</small></span></div></section>

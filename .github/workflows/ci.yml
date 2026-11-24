@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore IdentityAccessPortal.slnx
+      - run: dotnet build IdentityAccessPortal.slnx --no-restore -m:1
+      - run: dotnet test tests/IdentityAccessPortal.Tests/IdentityAccessPortal.Tests.csproj

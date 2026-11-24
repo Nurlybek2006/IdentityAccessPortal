@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+*.user
+*.suo
+.vs/
+.idea/
+TestResults/
+coverage/
+.env
+secrets.json
+appsettings.Local.json
+.DS_Store
+Thumbs.db
+*.swp
+docs/screenshots/*.png

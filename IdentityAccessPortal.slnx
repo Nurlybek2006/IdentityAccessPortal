@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="IdentityAccessPortal.csproj" />
+  <Project Path="tests/IdentityAccessPortal.Tests/IdentityAccessPortal.Tests.csproj" />
+</Solution>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Home"><value>&#1041;&#1072;&#1089;&#1090;&#1099; &#1073;&#1077;&#1090;</value></data>
+  <data name="Dashboard"><value>&#1041;&#1072;&#1089;&#1179;&#1072;&#1088;&#1091; &#1090;&#1072;&#1179;&#1090;&#1072;&#1089;&#1099;</value></data>
+  <data name="Profile"><value>&#1055;&#1088;&#1086;&#1092;&#1080;&#1083;&#1100;</value></data>
+  <data name="Students"><value>&#1057;&#1090;&#1091;&#1076;&#1077;&#1085;&#1090;&#1090;&#1077;&#1088;</value></data>
+  <data name="Audit"><value>&#1054;&#1179;&#1080;&#1171;&#1072;&#1083;&#1072;&#1088; &#1078;&#1091;&#1088;&#1085;&#1072;&#1083;&#1099;</value></data>
+  <data name="Theme"><value>&#1058;&#1072;&#1179;&#1099;&#1088;&#1099;&#1087;</value></data>
+  <data name="System"><value>&#1046;&#1199;&#1081;&#1077;&#1083;&#1110;&#1082;</value></data>
+  <data name="Light"><value>&#1046;&#1072;&#1088;&#1099;&#1179;</value></data>
+  <data name="Dark"><value>&#1178;&#1072;&#1088;&#1072;&#1187;&#1171;&#1099;</value></data>
+  <data name="Language"><value>&#1058;&#1110;&#1083;</value></data>
+  <data name="Sign out"><value>&#1064;&#1099;&#1171;&#1091;</value></data>
+  <data name="Sign in"><value>&#1050;&#1110;&#1088;&#1091;</value></data>
+  <data name="Create account"><value>&#1040;&#1179;&#1072;&#1091;&#1096; &#1078;&#1072;&#1089;&#1072;&#1091;</value></data>
+  <data name="Secure identity. Clear access."><value>&#1050;&#1199;&#1088;&#1072;&#1087;&#1099; &#1179;&#1086;&#1088;&#1171;&#1072;&#1083;&#1171;&#1072;&#1085; &#1090;&#1199;&#1083;&#1171;&#1072;. &#1040;&#1085;&#1099;&#1179; &#1179;&#1086;&#1083; &#1078;&#1077;&#1090;&#1082;&#1110;&#1079;&#1091;.</value></data>
+</root>

@@ -1,0 +1,11 @@
+@model IReadOnlyList<ApplicationUser>
+@{ ViewData["Title"] = "Students"; var isAdmin = User.IsInRole("Admin"); }
+<div class="page-heading"><div><div class="eyebrow">ACCESS DIRECTORY</div><h1>Student accounts</h1><p class="muted">Review student portal accounts.@(isAdmin ? " Admins can remove student access." : "")</p></div><span class="stat-chip">@ViewBag.Total accounts</span></div>
+<section class="panel table-panel">
+    <form method="get" class="search-row"><input name="search" value="@ViewBag.Search" placeholder="Search name or email" aria-label="Search students"/><button class="button button-outline" type="submit">Search</button>@if (!string.IsNullOrWhiteSpace((string?)ViewBag.Search)) { <a class="button button-quiet" asp-action="Index">Clear</a> }</form>
+    <div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>EMAIL</th><th>JOINED</th><th>LAST SIGN IN</th>@if (isAdmin) { <th><span class="sr-only">Actions</span></th> }</tr></thead><tbody>
+    @foreach (var student in Model) { <tr><td><span class="table-avatar">@student.FirstName.FirstOrDefault()@student.LastName.FirstOrDefault()</span><b>@student.FirstName @student.LastName</b></td><td>@student.Email</td><td>@student.CreatedAt.ToLocalTime().ToString("MMM d, yyyy")</td><td>@(student.LastLoginAt?.ToLocalTime().ToString("MMM d, yyyy") ?? "Never")</td>@if (isAdmin) { <td><form asp-action="Delete" method="post" onsubmit="return confirm('Delete this student account? This action cannot be undone.');"><input type="hidden" name="id" value="@student.Id"/><button class="text-danger" type="submit">Delete</button></form></td> }</tr> }
+    </tbody></table></div>
+    @if (Model.Count == 0) { <div class="empty-table">No student accounts match this search.</div> }
+    <div class="pagination"><span>Page @ViewBag.Page of @ViewBag.TotalPages</span><span>@if ((int)ViewBag.Page > 1) { <a asp-route-page="@((int)ViewBag.Page - 1)" asp-route-search="@ViewBag.Search">← Previous</a> } @if ((int)ViewBag.Page < (int)ViewBag.TotalPages) { <a asp-route-page="@((int)ViewBag.Page + 1)" asp-route-search="@ViewBag.Search">Next →</a> }</span></div>
+</section>
