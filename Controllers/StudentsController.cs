@@ -3,11 +3,12 @@ using IdentityAccessPortal.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace IdentityAccessPortal.Controllers;
 
 [Authorize(Roles = "Admin,Student")]
-public class StudentsController(AppDbContext db, ILogger<StudentsController> logger, IdentityAccessPortal.Services.IAuditService audit) : Controller
+public class StudentsController(AppDbContext db, ILogger<StudentsController> logger, IdentityAccessPortal.Services.IAuditService audit, IStringLocalizer<SharedResource> text) : Controller
 {
     public async Task<IActionResult> Index(string? search, int page = 1)
     {
@@ -39,7 +40,7 @@ public class StudentsController(AppDbContext db, ILogger<StudentsController> log
         await db.SaveChangesAsync();
         await audit.WriteAsync("StudentDeleted", $"Deleted student account {student.Email}");
         logger.LogInformation("Student account {UserId} deleted by {AdminId}", id, User.Identity?.Name);
-        TempData["Status"] = "Student account deleted.";
+        TempData["Status"] = text["Student account deleted."].Value;
         return RedirectToAction(nameof(Index));
     }
 }

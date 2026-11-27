@@ -28,9 +28,30 @@ public class PortalTests : IClassFixture<PortalFactory>
     public async Task Home_uses_selected_Russian_resources()
     {
         using var client = _factory.CreateClient();
-        client.DefaultRequestHeaders.Add("Cookie", $"{CookieRequestCultureProvider.DefaultCookieName}=c=ru|uic=ru");
+        client.DefaultRequestHeaders.Add("Cookie", $"{CookieRequestCultureProvider.DefaultCookieName}=c=ru-RU|uic=ru-RU");
         var html = await client.GetStringAsync("/");
         Assert.Contains("Главная", html);
+    }
+
+    [Fact]
+    public async Task Registration_page_uses_Kazakh_Russian_and_English_resources()
+    {
+        using var kazakh = _factory.CreateClient();
+        var kk = await kazakh.GetStringAsync("/Account/Register");
+        Assert.Contains("Жеке кабинетіңізге кіру", kk);
+        Assert.Contains("ҚАЗ", kk);
+
+        using var russian = _factory.CreateClient();
+        russian.DefaultRequestHeaders.Add("Cookie", $"{CookieRequestCultureProvider.DefaultCookieName}=c=ru-RU|uic=ru-RU");
+        var ru = await russian.GetStringAsync("/Account/Register");
+        Assert.Contains("Создайте студенческую учётную запись", ru);
+        Assert.Contains("РУС", ru);
+
+        using var english = _factory.CreateClient();
+        english.DefaultRequestHeaders.Add("Cookie", $"{CookieRequestCultureProvider.DefaultCookieName}=c=en-US|uic=en-US");
+        var en = await english.GetStringAsync("/Account/Register");
+        Assert.Contains("Create your student account", en);
+        Assert.Contains("ENG", en);
     }
 
     [Fact]
@@ -81,7 +102,11 @@ public class PortalTests : IClassFixture<PortalFactory>
         }));
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var html = await response.Content.ReadAsStringAsync();
-        Assert.Contains("already taken", html, StringComparison.OrdinalIgnoreCase);
+        var summaryStart = html.IndexOf("validation-summary", StringComparison.Ordinal);
+        var summaryEnd = summaryStart >= 0 ? html.IndexOf("</div>", summaryStart, StringComparison.Ordinal) : -1;
+        var summary = summaryStart >= 0 && summaryEnd >= summaryStart ? html.Substring(summaryStart, summaryEnd - summaryStart + 6) : html;
+        summary = WebUtility.HtmlDecode(summary);
+        Assert.Contains("электрондық поштаға тіркелгі бұрыннан бар", summary, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]

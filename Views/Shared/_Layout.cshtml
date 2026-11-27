@@ -1,25 +1,62 @@
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer L
 <!DOCTYPE html>
-<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#101827" />
     <title>@ViewData["Title"] - IdentityAccessPortal</title>
+    <script>
+        (() => {
+            try {
+                const saved = localStorage.getItem('iap-theme') || 'system';
+                const dark = saved === 'dark' || (saved === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+                document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            } catch { document.documentElement.dataset.theme = 'light'; }
+        })();
+    </script>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/theme-overrides.css" asp-append-version="true" />
 </head>
 <body>
     <header class="topbar">
         <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">IA</span><span>Identity<span class="brand-light">Access</span></span></a>
-        <nav class="main-nav"><a asp-controller="Home" asp-action="Index">@L["Home"]</a>
-            @if (User.Identity?.IsAuthenticated == true) { <a asp-controller="Dashboard" asp-action="Index">@L["Dashboard"]</a><a asp-controller="Profile" asp-action="Index">@L["Profile"]</a><a asp-controller="Students" asp-action="Index">@L["Students"]</a> }
-            @if (User.IsInRole("Admin")) { <a asp-controller="Audit" asp-action="Index">@L["Audit"]</a> }
+        <nav class="main-nav" aria-label="@L["Main navigation"]">
+            <a asp-controller="Home" asp-action="Index">@L["Home"]</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Dashboard" asp-action="Index">@L["Dashboard"]</a>
+                <a asp-controller="Profile" asp-action="Index">@L["Profile"]</a>
+                <a asp-controller="Students" asp-action="Index">@L["Students"]</a>
+            }
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Dashboard" asp-action="Admin">@L["Admin dashboard"]</a>
+                <a asp-controller="Roles" asp-action="Index">@L["Roles and permissions"]</a>
+                <a asp-controller="Audit" asp-action="Index">@L["Audit"]</a>
+            }
         </nav>
         <div class="top-actions">
-            <label class="sr-only" for="theme-select">@L["Theme"]</label><select id="theme-select" aria-label="@L["Theme"]"><option value="system">@L["System"]</option><option value="light">@L["Light"]</option><option value="dark">@L["Dark"]</option></select>
-            <form asp-controller="Settings" asp-action="Language" method="post" class="language-form"><input type="hidden" name="returnUrl" value="@Context.Request.Path"/><select name="culture" aria-label="@L["Language"]" onchange="this.form.submit()"><option value="en" selected="@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en")">EN</option><option value="kk" selected="@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "kk")">ҚАЗ</option><option value="ru" selected="@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru")">РУС</option></select></form>
-            @if (User.Identity?.IsAuthenticated == true) { <span class="user-chip">@User.Identity.Name</span><form asp-controller="Account" asp-action="Logout" method="post"><button class="button button-quiet" type="submit">@L["Sign out"]</button></form> }
-            else { <a class="button button-quiet" asp-controller="Account" asp-action="Login">@L["Sign in"]</a><a class="button button-primary" asp-controller="Account" asp-action="Register">@L["Create account"]</a> }
+            <label class="sr-only" for="theme-select">@L["Theme"]</label>
+            <select id="theme-select" aria-label="@L["Theme"]"><option value="system">@L["System"]</option><option value="light">@L["Light"]</option><option value="dark">@L["Dark"]</option></select>
+            <form asp-controller="Settings" asp-action="Language" method="post" class="language-form">
+                <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                <select name="culture" aria-label="@L["Language"]" onchange="this.form.submit()">
+                    <option value="kk-KZ" selected="@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "kk")">ҚАЗ</option>
+                    <option value="ru-RU" selected="@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru")">РУС</option>
+                    <option value="en-US" selected="@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en")">ENG</option>
+                </select>
+            </form>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <span class="user-chip">@User.Identity.Name</span>
+                <form asp-controller="Account" asp-action="Logout" method="post"><button class="button button-quiet" type="submit">@L["Sign out"]</button></form>
+            }
+            else
+            {
+                <a class="button button-quiet" asp-controller="Account" asp-action="Login">@L["Sign in"]</a>
+                <a class="button button-primary" asp-controller="Account" asp-action="Register">@L["Create account"]</a>
+            }
         </div>
     </header>
     <div class="container"><main role="main" class="page-shell">

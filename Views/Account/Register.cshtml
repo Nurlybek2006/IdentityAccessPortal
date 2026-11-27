@@ -1,4 +1,20 @@
 @model RegisterViewModel
-@{ ViewData["Title"] = "Create account"; }
-<section class="form-page"><div class="form-aside"><div class="eyebrow">YOUR PORTAL STARTS HERE</div><h1>A space that's<br /><span>yours to grow.</span></h1><p>Create your student account to access your personalized dashboard and keep your academic identity in one secure place.</p><div class="aside-note"><span>✦</span><span><b>Secure by default</b><small>Your password is protected with industry-standard hashing.</small></span></div></div><div class="form-card"><h2>Create your account</h2><p class="muted">It only takes a minute.</p><form asp-action="Register" method="post"><div asp-validation-summary="ModelOnly" class="validation-summary"></div><div class="field-row"><div class="field"><label asp-for="FirstName"></label><input asp-for="FirstName" autocomplete="given-name" placeholder="e.g. Amina"/><span asp-validation-for="FirstName"></span></div><div class="field"><label asp-for="LastName"></label><input asp-for="LastName" autocomplete="family-name" placeholder="e.g. Saparova"/><span asp-validation-for="LastName"></span></div></div><div class="field"><label asp-for="Email"></label><input asp-for="Email" autocomplete="email" placeholder="you@university.edu"/><span asp-validation-for="Email"></span></div><div class="field"><label asp-for="Password"></label><input asp-for="Password" autocomplete="new-password" placeholder="At least 8 characters"/><span asp-validation-for="Password"></span><small>Use upper and lowercase letters, a number and a symbol.</small></div><div class="field"><label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" autocomplete="new-password" placeholder="Enter your password again"/><span asp-validation-for="ConfirmPassword"></span></div><button class="button button-primary button-block" type="submit">Create account <span>→</span></button></form><p class="form-foot">Already have an account? <a asp-action="Login">Sign in</a></p></div></section>
+@{ ViewData["Title"] = L["Create account"]; }
+<section class="form-page">
+    <div class="form-aside"><div class="eyebrow">@L["YOUR PORTAL STARTS HERE"]</div><h1>@L["A space that's"]<br /><span>@L["yours to grow."]</span></h1><p>@L["Create your student account to access your personalized dashboard and keep your academic identity in one secure place."]</p><div class="aside-note"><span>✓</span><span><b>@L["Secure by default"]</b><small>@L["Your password is protected with industry-standard hashing."]</small></span></div></div>
+    <div class="form-card"><h2>@L["Create your account"]</h2><p class="muted">@L["It only takes a minute."]</p>
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <div class="field-row">
+                <div class="field"><label asp-for="FirstName">@L["First name"]</label><input asp-for="FirstName" autocomplete="given-name" placeholder="@L["e.g. Amina"]"/><span asp-validation-for="FirstName"></span></div>
+                <div class="field"><label asp-for="LastName">@L["Last name"]</label><input asp-for="LastName" autocomplete="family-name" placeholder="@L["e.g. Saparova"]"/><span asp-validation-for="LastName"></span></div>
+            </div>
+            <div class="field"><label asp-for="Email">@L["Email"]</label><input asp-for="Email" autocomplete="email" placeholder="you@university.edu"/><span asp-validation-for="Email"></span></div>
+            <div class="field"><label asp-for="Password">@L["Password"]</label><input asp-for="Password" autocomplete="new-password" placeholder="@L["At least 8 characters"]"/><span asp-validation-for="Password"></span><small>@L["Use upper and lowercase letters, a number and a symbol."]</small></div>
+            <div class="field"><label asp-for="ConfirmPassword">@L["Confirm password"]</label><input asp-for="ConfirmPassword" autocomplete="new-password" placeholder="@L["Enter your password again"]"/><span asp-validation-for="ConfirmPassword"></span></div>
+            <button class="button button-primary button-block" type="submit">@L["Create account"] <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="form-foot">@L["Already have an account?"] <a asp-action="Login">@L["Sign in"]</a></p>
+    </div>
+</section>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

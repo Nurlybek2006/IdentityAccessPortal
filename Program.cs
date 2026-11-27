@@ -1,4 +1,5 @@
 using System.Globalization;
+using IdentityAccessPortal;
 using IdentityAccessPortal.Data;
 using IdentityAccessPortal.Data.Seed;
 using IdentityAccessPortal.Models;
@@ -42,7 +43,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.AddScoped<IAuditService, AuditService>();
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddControllersWithViews().AddViewLocalization().AddDataAnnotationsLocalization();
+builder.Services.AddControllersWithViews().AddViewLocalization().AddDataAnnotationsLocalization(options =>
+    options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
 builder.Services.AddRazorPages();
 
 var app = builder.Build();
@@ -52,10 +54,10 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-var supportedCultures = new[] { new CultureInfo("en"), new CultureInfo("kk"), new CultureInfo("ru") };
+var supportedCultures = new[] { new CultureInfo("kk-KZ"), new CultureInfo("ru-RU"), new CultureInfo("en-US") };
 app.UseRequestLocalization(new RequestLocalizationOptions
 {
-    DefaultRequestCulture = new RequestCulture("en"),
+    DefaultRequestCulture = new RequestCulture("kk-KZ"),
     SupportedCultures = supportedCultures,
     SupportedUICultures = supportedCultures
 });

@@ -4,11 +4,12 @@ using IdentityAccessPortal.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace IdentityAccessPortal.Controllers;
 
 [Authorize]
-public class ProfileController(UserManager<ApplicationUser> users, IAuditService audit) : Controller
+public class ProfileController(UserManager<ApplicationUser> users, IAuditService audit, IStringLocalizer<SharedResource> text) : Controller
 {
     public async Task<IActionResult> Index()
     {
@@ -32,7 +33,7 @@ public class ProfileController(UserManager<ApplicationUser> users, IAuditService
         else
         {
             await audit.WriteAsync("ProfileUpdated", "Personal profile details changed", user.Id, user.Email);
-            TempData["Status"] = "Profile updated.";
+            TempData["Status"] = text["Profile updated."].Value;
         }
         return View(model);
     }

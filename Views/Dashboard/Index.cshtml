@@ -1,23 +1,15 @@
-@{ ViewData["Title"] = "Dashboard"; var isAdmin = User.IsInRole("Admin"); }
-<div class="page-heading">
-    <div><div class="eyebrow">YOUR WORKSPACE</div><h1>Welcome back</h1><p class="muted">You are signed in as <strong>@User.Identity?.Name</strong>.</p></div>
-    <span class="role-badge">@(isAdmin ? "Administrator" : "Student")</span>
-</div>
+@{ var isAdmin = User.IsInRole("Admin"); ViewData["Title"] = L["Dashboard"]; }
+<div class="page-heading"><div><div class="eyebrow">@L["YOUR WORKSPACE"]</div><h1>@L["Welcome back"]</h1><p class="muted">@L["You are signed in as"] <strong>@User.Identity?.Name</strong>.</p></div><span class="role-badge">@(isAdmin ? L["Administrator"] : L["Student"])</span></div>
 <section class="dashboard-grid">
-    <article class="panel welcome-panel">
-        <div class="eyebrow">IDENTITYACCESS PORTAL</div><h2>Your account is ready.</h2>
-        <p>Manage your profile and access the areas available to your role. Your account activity is protected and recorded.</p>
-        <a class="button button-primary" asp-controller="Profile" asp-action="Index">View my profile <span>→</span></a>
-    </article>
-    <article class="panel quick-panel">
-        <div class="eyebrow">QUICK ACCESS</div>
-        <a class="quick-link" asp-controller="Profile" asp-action="Index"><span class="quick-icon">ID</span><span><b>My profile</b><small>Update your personal information</small></span><span>→</span></a>
-        <a class="quick-link" asp-controller="Students" asp-action="Index"><span class="quick-icon">ST</span><span><b>Student accounts</b><small>Browse the student directory</small></span><span>→</span></a>
+    <article class="panel welcome-panel"><div class="eyebrow">@L["IDENTITYACCESS PORTAL"]</div><h2>@L["Your account is ready."]</h2><p>@L["Manage your profile and access the areas available to your role. Your account activity is protected and recorded."]</p><a class="button button-primary" asp-controller="Profile" asp-action="Index">@L["View my profile"] <span aria-hidden="true">→</span></a></article>
+    <article class="panel quick-panel"><div class="eyebrow">@L["QUICK ACCESS"]</div>
+        <a class="quick-link" asp-controller="Profile" asp-action="Index"><span class="quick-icon">ID</span><span><b>@L["My profile"]</b><small>@L["Update your personal information"]</small></span><span aria-hidden="true">→</span></a>
+        <a class="quick-link" asp-controller="Students" asp-action="Index"><span class="quick-icon">ST</span><span><b>@L["Student accounts"]</b><small>@L["Browse the student directory"]</small></span><span aria-hidden="true">→</span></a>
         @if (isAdmin)
         {
-            <a class="quick-link" asp-controller="Dashboard" asp-action="Admin"><span class="quick-icon">AD</span><span><b>Admin dashboard</b><small>View account totals</small></span><span>→</span></a>
-            <a class="quick-link" asp-controller="Roles" asp-action="Index"><span class="quick-icon">RB</span><span><b>Roles &amp; permissions</b><small>Review assigned role counts and access</small></span><span>→</span></a>
-            <a class="quick-link" asp-controller="Audit" asp-action="Index"><span class="quick-icon">AU</span><span><b>Audit activity</b><small>Review recent security events</small></span><span>→</span></a>
+            <a class="quick-link" asp-controller="Dashboard" asp-action="Admin"><span class="quick-icon">AD</span><span><b>@L["Admin dashboard"]</b><small>@L["View account totals"]</small></span><span aria-hidden="true">→</span></a>
+            <a class="quick-link" asp-controller="Roles" asp-action="Index"><span class="quick-icon">RB</span><span><b>@L["Roles and permissions"]</b><small>@L["Review assigned role counts and access"]</small></span><span aria-hidden="true">→</span></a>
+            <a class="quick-link" asp-controller="Audit" asp-action="Index"><span class="quick-icon">AU</span><span><b>@L["Audit activity"]</b><small>@L["Review recent security events"]</small></span><span aria-hidden="true">→</span></a>
         }
     </article>
 </section>

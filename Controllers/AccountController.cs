@@ -6,11 +6,12 @@ using IdentityAccessPortal.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace IdentityAccessPortal.Controllers;
 
 public class AccountController(UserManager<ApplicationUser> users, SignInManager<ApplicationUser> signIn,
-    IAuditService audit, ILogger<AccountController> logger) : Controller
+    IAuditService audit, ILogger<AccountController> logger, IStringLocalizer<SharedResource> text) : Controller
 {
     [AllowAnonymous]
     public IActionResult Register() => User.Identity?.IsAuthenticated == true ? RedirectToAction("Index", "Dashboard") : View();
@@ -27,7 +28,7 @@ public class AccountController(UserManager<ApplicationUser> users, SignInManager
             if (!roleResult.Succeeded)
             {
                 await users.DeleteAsync(user);
-                foreach (var error in roleResult.Errors) ModelState.AddModelError(string.Empty, error.Description);
+                foreach (var error in roleResult.Errors) ModelState.AddModelError(string.Empty, text[error.Description]);
                 return View(model);
             }
             await audit.WriteAsync("UserRegistered", "Self-service registration", user.Id, user.Email);
@@ -35,7 +36,20 @@ public class AccountController(UserManager<ApplicationUser> users, SignInManager
             return RedirectToAction("Index", "Dashboard");
         }
         logger.LogWarning("Registration rejected by Identity validation: {ErrorCodes}", string.Join(",", result.Errors.Select(x => x.Code)));
-        foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
+        foreach (var error in result.Errors)
+        {
+            var message = error.Code switch
+            {
+                "DuplicateEmail" or "DuplicateUserName" => "An account with this email already exists.",
+                "PasswordTooShort" => "Password must be at least 8 characters long.",
+                "PasswordRequiresDigit" => "Password must contain at least one digit.",
+                "PasswordRequiresUpper" => "Password must contain at least one uppercase letter.",
+                "PasswordRequiresLower" => "Password must contain at least one lowercase letter.",
+                "PasswordRequiresNonAlphanumeric" => "Password must contain at least one non alphanumeric character.",
+                _ => error.Description
+            };
+            ModelState.AddModelError(string.Empty, text[message]);
+        }
         return View(model);
     }
 
@@ -59,8 +73,8 @@ public class AccountController(UserManager<ApplicationUser> users, SignInManager
             await audit.WriteAsync("UserLogin", "Successful sign-in", user.Id, user.Email);
             return LocalRedirect(Url.IsLocalUrl(model.ReturnUrl) ? model.ReturnUrl! : Url.Action("Index", "Dashboard")!);
         }
-        if (result.IsLockedOut) ModelState.AddModelError(string.Empty, "This account is temporarily locked. Try again later.");
-        else ModelState.AddModelError(string.Empty, "Invalid email or password.");
+        if (result.IsLockedOut) ModelState.AddModelError(string.Empty, text["This account is temporarily locked. Try again later."]);
+        else ModelState.AddModelError(string.Empty, text["Invalid email or password."]);
         logger.LogWarning("Failed sign-in attempt.");
         await audit.WriteAsync("LoginFailed", "Invalid credentials", user?.Id, model.Email);
         return View(model);

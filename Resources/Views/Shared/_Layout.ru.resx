@@ -1,21 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
-  <data name="Home"><value>&#1043;&#1083;&#1072;&#1074;&#1085;&#1072;&#1103;</value></data>
-  <data name="Dashboard"><value>&#1055;&#1072;&#1085;&#1077;&#1083;&#1100;</value></data>
-  <data name="Profile"><value>&#1055;&#1088;&#1086;&#1092;&#1080;&#1083;&#1100;</value></data>
-  <data name="Students"><value>&#1057;&#1090;&#1091;&#1076;&#1077;&#1085;&#1090;&#1099;</value></data>
-  <data name="Audit"><value>&#1046;&#1091;&#1088;&#1085;&#1072;&#1083;</value></data>
-  <data name="Theme"><value>&#1058;&#1077;&#1084;&#1072;</value></data>
-  <data name="System"><value>&#1057;&#1080;&#1089;&#1090;&#1077;&#1084;&#1085;&#1072;&#1103;</value></data>
-  <data name="Light"><value>&#1057;&#1074;&#1077;&#1090;&#1083;&#1072;&#1103;</value></data>
-  <data name="Dark"><value>&#1058;&#1105;&#1084;&#1085;&#1072;&#1103;</value></data>
-  <data name="Language"><value>&#1071;&#1079;&#1099;&#1082;</value></data>
-  <data name="Sign out"><value>&#1042;&#1099;&#1081;&#1090;&#1080;</value></data>
-  <data name="Sign in"><value>&#1042;&#1086;&#1081;&#1090;&#1080;</value></data>
-  <data name="Create account"><value>&#1057;&#1086;&#1079;&#1076;&#1072;&#1090;&#1100; &#1072;&#1082;&#1082;&#1072;&#1091;&#1085;&#1090;</value></data>
-  <data name="Secure identity. Clear access."><value>&#1041;&#1077;&#1079;&#1086;&#1087;&#1072;&#1089;&#1085;&#1072;&#1103; &#1080;&#1076;&#1077;&#1085;&#1090;&#1080;&#1092;&#1080;&#1082;&#1072;&#1094;&#1080;&#1103;. &#1055;&#1086;&#1085;&#1103;&#1090;&#1085;&#1099;&#1081; &#1076;&#1086;&#1089;&#1090;&#1091;&#1087;.</value></data>
+<root><resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>2.0</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+<data name="Home"><value>Главная</value></data><data name="Dashboard"><value>Панель управления</value></data><data name="Profile"><value>Профиль</value></data><data name="Students"><value>Студенты</value></data><data name="Audit"><value>Журнал событий</value></data><data name="Theme"><value>Тема</value></data><data name="System"><value>Системная</value></data><data name="Light"><value>Светлая</value></data><data name="Dark"><value>Тёмная</value></data><data name="Language"><value>Язык</value></data><data name="Sign out"><value>Выйти</value></data><data name="Sign in"><value>Войти</value></data><data name="Create account"><value>Регистрация</value></data>
+<data name="Secure identity. Clear access."><value>Защищённая учётная запись. Понятные права.</value></data><data name="Main navigation"><value>Основная навигация</value></data><data name="Admin dashboard"><value>Панель администратора</value></data><data name="Roles and permissions"><value>Роли и разрешения</value></data>
 </root>

@@ -8,7 +8,7 @@ public class SettingsController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public IActionResult Language(string culture, string? returnUrl = null)
     {
-        if (!new[] { "en", "kk", "ru" }.Contains(culture)) culture = "en";
+        if (!new[] { "en-US", "kk-KZ", "ru-RU" }.Contains(culture, StringComparer.OrdinalIgnoreCase)) culture = "kk-KZ";
         Response.Cookies.Append(CookieRequestCultureProvider.DefaultCookieName,
             CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
             new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1), IsEssential = true, SameSite = SameSiteMode.Lax });
