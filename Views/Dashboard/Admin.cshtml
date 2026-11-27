@@ -1,0 +1,7 @@
+@{ ViewData["Title"] = "Admin dashboard"; }
+<div class="page-heading"><div><div class="eyebrow">ADMINISTRATION</div><h1>Admin dashboard</h1><p class="muted">Current account counts from the identity database.</p></div><span class="role-badge">ADMIN ONLY</span></div>
+<section class="dashboard-grid">
+    <article class="panel welcome-panel"><div class="eyebrow">ACCOUNTS</div><h2>@ViewBag.TotalUsers</h2><p>Total registered users.</p></article>
+    <article class="panel welcome-panel"><div class="eyebrow">STUDENTS</div><h2>@ViewBag.TotalStudents</h2><p>Accounts assigned to Student.</p></article>
+    <article class="panel welcome-panel"><div class="eyebrow">ADMINISTRATORS</div><h2>@ViewBag.TotalAdmins</h2><p>Accounts assigned to Admin.</p></article>
+</section>

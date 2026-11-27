@@ -12,4 +12,3 @@ appsettings.Local.json
 .DS_Store
 Thumbs.db
 *.swp
-docs/screenshots/*.png

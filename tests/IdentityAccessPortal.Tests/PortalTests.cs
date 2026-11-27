@@ -1,6 +1,8 @@
 using System.Net;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
 
 namespace IdentityAccessPortal.Tests;
 
@@ -60,6 +62,48 @@ public class PortalTests : IClassFixture<PortalFactory>
     }
 
     [Fact]
+    public async Task Duplicate_email_registration_returns_a_validation_error()
+    {
+        var email = $"duplicate-{Guid.NewGuid():N}@example.test";
+        using (var firstClient = _factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = true, AllowAutoRedirect = false }))
+            await RegisterStudent(firstClient, email);
+
+        using var secondClient = _factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        var page = await secondClient.GetStringAsync("/Account/Register");
+        var response = await secondClient.PostAsync("/Account/Register", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["__RequestVerificationToken"] = ReadAntiforgeryToken(page),
+            ["FirstName"] = "Second",
+            ["LastName"] = "Attempt",
+            ["Email"] = email,
+            ["Password"] = "Student!Pass123",
+            ["ConfirmPassword"] = "Student!Pass123"
+        }));
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var html = await response.Content.ReadAsStringAsync();
+        Assert.Contains("already taken", html, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task Logout_is_post_only_and_ends_the_authenticated_session()
+    {
+        using var client = _factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = true, AllowAutoRedirect = false });
+        await RegisterStudent(client, $"logout-{Guid.NewGuid():N}@example.test");
+        var getLogout = await client.GetAsync("/Account/Logout");
+        Assert.Equal(HttpStatusCode.MethodNotAllowed, getLogout.StatusCode);
+
+        var profile = await client.GetStringAsync("/Profile");
+        var response = await client.PostAsync("/Account/Logout", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["__RequestVerificationToken"] = ReadAntiforgeryToken(profile)
+        }));
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        var dashboard = await client.GetAsync("/Dashboard");
+        Assert.Equal(HttpStatusCode.Redirect, dashboard.StatusCode);
+        Assert.Contains("/Account/Login", dashboard.Headers.Location?.ToString());
+    }
+
+    [Fact]
     public async Task Student_cannot_open_admin_audit_page()
     {
         using var client = _factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = true, AllowAutoRedirect = false });
@@ -86,6 +130,99 @@ public class PortalTests : IClassFixture<PortalFactory>
         Assert.Equal(HttpStatusCode.Found, deleteResponse.StatusCode);
         Assert.Contains("AccessDenied", deleteResponse.Headers.Location?.ToString());
         var response = await client.GetAsync("/Audit");
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        var adminDashboard = await client.GetAsync("/Dashboard/Admin");
+        Assert.Equal(HttpStatusCode.Redirect, adminDashboard.StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect, (await client.GetAsync("/Roles")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Student_with_valid_antiforgery_token_cannot_delete_a_student()
+    {
+        using var studentClient = _factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = true, AllowAutoRedirect = false });
+        var email = $"delete-target-{Guid.NewGuid():N}@example.test";
+        await RegisterStudent(studentClient, email);
+        using var scope = _factory.Services.CreateScope();
+        var manager = scope.ServiceProvider.GetRequiredService<Microsoft.AspNetCore.Identity.UserManager<IdentityAccessPortal.Models.ApplicationUser>>();
+        var target = await manager.FindByEmailAsync(email);
+        Assert.NotNull(target);
+
+        var profile = await studentClient.GetStringAsync("/Profile");
+        var response = await studentClient.PostAsync("/Students/Delete", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["__RequestVerificationToken"] = ReadAntiforgeryToken(profile),
+            ["id"] = target!.Id
+        }));
+        Assert.Equal(HttpStatusCode.Found, response.StatusCode);
+        Assert.Contains("AccessDenied", response.Headers.Location?.ToString());
+        Assert.NotNull(await manager.FindByIdAsync(target.Id));
+    }
+
+    [Fact]
+    public async Task Admin_can_delete_students_but_cannot_delete_admin_accounts()
+    {
+        var email = $"admin-delete-target-{Guid.NewGuid():N}@example.test";
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var manager = scope.ServiceProvider.GetRequiredService<Microsoft.AspNetCore.Identity.UserManager<IdentityAccessPortal.Models.ApplicationUser>>();
+            var student = new IdentityAccessPortal.Models.ApplicationUser { UserName = email, Email = email, FirstName = "Test", LastName = "Target" };
+            Assert.True((await manager.CreateAsync(student, "Student!Pass123")).Succeeded);
+            Assert.True((await manager.AddToRoleAsync(student, "Student")).Succeeded);
+        }
+
+        using var adminClient = _factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = true, AllowAutoRedirect = false });
+        var loginPage = await adminClient.GetStringAsync("/Account/Login");
+        var login = await adminClient.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["__RequestVerificationToken"] = ReadAntiforgeryToken(loginPage),
+            ["Email"] = "admin@example.test",
+            ["Password"] = "Admin!Password123",
+            ["RememberMe"] = "false"
+        }));
+        Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await adminClient.GetAsync("/Dashboard/Admin")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await adminClient.GetAsync("/Roles")).StatusCode);
+        var studentsPage = await adminClient.GetStringAsync("/Students");
+        Assert.Contains("Delete", studentsPage);
+        var token = ReadAntiforgeryToken(studentsPage);
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var manager = scope.ServiceProvider.GetRequiredService<Microsoft.AspNetCore.Identity.UserManager<IdentityAccessPortal.Models.ApplicationUser>>();
+            var target = await manager.FindByEmailAsync(email);
+            Assert.NotNull(target);
+            var deleted = await adminClient.PostAsync("/Students/Delete", new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = token,
+                ["id"] = target!.Id
+            }));
+            Assert.Equal(HttpStatusCode.Redirect, deleted.StatusCode);
+            var db = scope.ServiceProvider.GetRequiredService<IdentityAccessPortal.Data.AppDbContext>();
+            Assert.False(await db.Users.AsNoTracking().AnyAsync(x => x.Id == target.Id));
+
+            var admin = await manager.FindByEmailAsync("admin@example.test");
+            Assert.NotNull(admin);
+            var selfDelete = await adminClient.PostAsync("/Students/Delete", new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = token,
+                ["id"] = admin!.Id
+            }));
+            Assert.Equal(HttpStatusCode.Found, selfDelete.StatusCode);
+            Assert.True(await db.Users.AsNoTracking().AnyAsync(x => x.Id == admin.Id));
+        }
+    }
+
+    private static async Task RegisterStudent(HttpClient client, string email)
+    {
+        var page = await client.GetStringAsync("/Account/Register");
+        var response = await client.PostAsync("/Account/Register", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["__RequestVerificationToken"] = ReadAntiforgeryToken(page),
+            ["FirstName"] = "Test",
+            ["LastName"] = "Target",
+            ["Email"] = email,
+            ["Password"] = "Student!Pass123",
+            ["ConfirmPassword"] = "Student!Pass123"
+        }));
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
     }
 

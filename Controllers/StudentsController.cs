@@ -27,7 +27,7 @@ public class StudentsController(AppDbContext db, ILogger<StudentsController> log
         return View(await query.OrderBy(x => x.LastName).ThenBy(x => x.FirstName).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync());
     }
 
-    [HttpPost, ValidateAntiForgeryToken]
+    [HttpPost, Authorize(Roles = "Admin"), ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(string id)
     {
         if (!User.IsInRole("Admin")) return Forbid();

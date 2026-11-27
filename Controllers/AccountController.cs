@@ -34,6 +34,7 @@ public class AccountController(UserManager<ApplicationUser> users, SignInManager
             await signIn.SignInAsync(user, isPersistent: false);
             return RedirectToAction("Index", "Dashboard");
         }
+        logger.LogWarning("Registration rejected by Identity validation: {ErrorCodes}", string.Join(",", result.Errors.Select(x => x.Code)));
         foreach (var error in result.Errors) ModelState.AddModelError(string.Empty, error.Description);
         return View(model);
     }
@@ -60,7 +61,7 @@ public class AccountController(UserManager<ApplicationUser> users, SignInManager
         }
         if (result.IsLockedOut) ModelState.AddModelError(string.Empty, "This account is temporarily locked. Try again later.");
         else ModelState.AddModelError(string.Empty, "Invalid email or password.");
-        logger.LogWarning("Failed sign-in attempt for {Email}", model.Email);
+        logger.LogWarning("Failed sign-in attempt.");
         await audit.WriteAsync("LoginFailed", "Invalid credentials", user?.Id, model.Email);
         return View(model);
     }

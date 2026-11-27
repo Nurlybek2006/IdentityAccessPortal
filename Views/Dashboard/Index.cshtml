@@ -1,3 +1,23 @@
-@{ ViewData["Title"] = "Dashboard"; }
-<div class="page-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>Welcome back</h1><p class="muted">You are signed in as <strong>@User.Identity?.Name</strong>.</p></div><span class="role-badge">● @((User.IsInRole("Admin")) ? "Administrator" : "Student")</span></div>
-<section class="dashboard-grid"><article class="panel welcome-panel"><div class="eyebrow">IDENTITYACCESS PORTAL</div><h2>Your account is ready.</h2><p>Manage your profile and access the areas available to your role. Your account activity is protected and recorded.</p><a class="button button-primary" asp-controller="Profile" asp-action="Index">View my profile <span>→</span></a></article><article class="panel quick-panel"><div class="eyebrow">QUICK ACCESS</div><a class="quick-link" asp-controller="Profile" asp-action="Index"><span class="quick-icon">◉</span><span><b>My profile</b><small>Update your personal information</small></span><span>→</span></a>@if (User.IsInRole("Admin")) { <a class="quick-link" asp-controller="Students" asp-action="Index"><span class="quick-icon">♙</span><span><b>Student accounts</b><small>Review and manage access</small></span><span>→</span></a><a class="quick-link" asp-controller="Audit" asp-action="Index"><span class="quick-icon">◷</span><span><b>Audit activity</b><small>Review recent security events</small></span><span>→</span></a> }</article></section>
+@{ ViewData["Title"] = "Dashboard"; var isAdmin = User.IsInRole("Admin"); }
+<div class="page-heading">
+    <div><div class="eyebrow">YOUR WORKSPACE</div><h1>Welcome back</h1><p class="muted">You are signed in as <strong>@User.Identity?.Name</strong>.</p></div>
+    <span class="role-badge">@(isAdmin ? "Administrator" : "Student")</span>
+</div>
+<section class="dashboard-grid">
+    <article class="panel welcome-panel">
+        <div class="eyebrow">IDENTITYACCESS PORTAL</div><h2>Your account is ready.</h2>
+        <p>Manage your profile and access the areas available to your role. Your account activity is protected and recorded.</p>
+        <a class="button button-primary" asp-controller="Profile" asp-action="Index">View my profile <span>→</span></a>
+    </article>
+    <article class="panel quick-panel">
+        <div class="eyebrow">QUICK ACCESS</div>
+        <a class="quick-link" asp-controller="Profile" asp-action="Index"><span class="quick-icon">ID</span><span><b>My profile</b><small>Update your personal information</small></span><span>→</span></a>
+        <a class="quick-link" asp-controller="Students" asp-action="Index"><span class="quick-icon">ST</span><span><b>Student accounts</b><small>Browse the student directory</small></span><span>→</span></a>
+        @if (isAdmin)
+        {
+            <a class="quick-link" asp-controller="Dashboard" asp-action="Admin"><span class="quick-icon">AD</span><span><b>Admin dashboard</b><small>View account totals</small></span><span>→</span></a>
+            <a class="quick-link" asp-controller="Roles" asp-action="Index"><span class="quick-icon">RB</span><span><b>Roles &amp; permissions</b><small>Review assigned role counts and access</small></span><span>→</span></a>
+            <a class="quick-link" asp-controller="Audit" asp-action="Index"><span class="quick-icon">AU</span><span><b>Audit activity</b><small>Review recent security events</small></span><span>→</span></a>
+        }
+    </article>
+</section>

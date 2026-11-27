@@ -1,0 +1,6 @@
+@{ ViewData["Title"] = "Roles and permissions"; }
+<div class="page-heading"><div><div class="eyebrow">ACCESS CONTROL</div><h1>Roles &amp; permissions</h1><p class="muted">Role assignments are managed by trusted provisioning, not by this page.</p></div><span class="role-badge">ADMIN ONLY</span></div>
+<section class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>ROLE</th><th>ASSIGNED USERS</th><th>PERMISSIONS</th></tr></thead><tbody>
+<tr><td><b>Admin</b></td><td>@ViewBag.AdminCount</td><td>Admin dashboard, student directory and deletion, audit activity, personal profile.</td></tr>
+<tr><td><b>Student</b></td><td>@ViewBag.StudentCount</td><td>Student dashboard and directory, personal profile. Cannot delete accounts or view administration pages.</td></tr>
+</tbody></table></div></section>

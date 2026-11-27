@@ -1,7 +1,7 @@
 # Security notes
 
 - Identity performs salted password hashing. Password policy requires at least eight characters, mixed case, a digit, and a non-alphanumeric character.
-- Failed password attempts use Identity lockout after five attempts for fifteen minutes.
+- Failed password attempts use Identity lockout after five attempts for five minutes.
 - Authentication uses the Identity application cookie with HTTP-only, SameSite=Lax, and an eight-hour sliding lifetime.
 - Registration and every write action use POST and antiforgery validation. Razor form tag helpers emit tokens.
 - Admin-only controllers enforce roles on the server. Hiding navigation links is only a UI convenience.

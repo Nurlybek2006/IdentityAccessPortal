@@ -18,7 +18,9 @@ public static class IdentitySeeder
 
         var email = configuration["SeedAdmin:Email"];
         var password = configuration["SeedAdmin:Password"];
-        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password)) return;
+        if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(password)) return;
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+            throw new InvalidOperationException("Both SeedAdmin:Email and SeedAdmin:Password must be configured to create an administrator.");
         var admin = await users.FindByEmailAsync(email);
         if (admin is not null && !await users.IsInRoleAsync(admin, Admin))
             throw new InvalidOperationException($"Configured seed admin email '{email}' already belongs to a non-admin account. Use a new email; existing student accounts are never promoted by the seed process.");
